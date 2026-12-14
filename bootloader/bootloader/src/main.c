@@ -1,41 +1,35 @@
 /*
- * ************************************************
- * 
- *              STM32 blink gcc demo
- * 
- *  CPU: STM32F103C8
- *  PIN: PA1
- * 
- * ************************************************
-*/
+ * Bootloader - 最小实现
+ * 功能：上电后无条件跳转到 App A 区（0x08004000）
+ * 这是 OTA 的第一步，先验证"跳转"动作能跑通
+ */
 
 #include "stm32f10x.h"
 
-#define LED_PERIPH RCC_APB2Periph_GPIOA
-#define LED_PORT GPIOA
-#define LED_PIN GPIO_Pin_1
+typedef void (*pFunction)(void);
 
-void delay(int x)
+#define APP_A_ADDR 0x08004000   // 必须和 app 工程的 APPA.ld 的 FLASH ORIGIN 一致
+
+static void jump_to_app(uint32_t app_addr)
 {
-    for (int i = 0; i < x; i++)
-    {
-        for (int j = 0; j < 1000; j++)
-            __NOP();
-    }
+    uint32_t stack_top;
+    uint32_t entry;
+    pFunction jump;
+
+    __disable_irq();    // 跳转前关全局中断
+
+    stack_top = *(volatile uint32_t *)app_addr;         // App 的栈顶(MSP)
+    entry     = *(volatile uint32_t *)(app_addr + 4);   // App 的复位向量
+
+    jump = (pFunction)entry;
+    __set_MSP(stack_top);   // 设主栈指针为 App 的栈
+    jump();                 // 跳转，不再返回
 }
 
-int main()
+int main(void)
 {
-    GPIO_InitTypeDef gpioDef;
-    RCC_APB2PeriphClockCmd(LED_PERIPH, ENABLE);
-    gpioDef.GPIO_Mode = GPIO_Mode_Out_PP;
-    gpioDef.GPIO_Pin = LED_PIN;
-    gpioDef.GPIO_Speed = GPIO_Speed_10MHz;
-    GPIO_Init(LED_PORT, &gpioDef);
+    // Bootloader 自己不用改 VTOR，默认就是 0x08000000
+    jump_to_app(APP_A_ADDR);
 
-    while (1)
-    {
-        GPIO_WriteBit(LED_PORT, LED_PIN, (BitAction)!GPIO_ReadInputDataBit(LED_PORT, LED_PIN));
-        delay(5000);
-    }
+    while (1);   // 理论上到不了这里
 }

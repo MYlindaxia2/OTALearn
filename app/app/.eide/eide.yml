@@ -1,5 +1,5 @@
-version: "3.5"
-name: app
+version: "4.1"
+name: stm32f1xx_gcc
 type: ARM
 deviceName: STM32F102C8
 packDir: null
@@ -14,10 +14,10 @@ dependenceList: []
 outDir: build
 miscInfo:
   lastBuildTime: 1608695075742
+  uid: 12a9c3124cec44b4e71d6bac98b11a8d
 targets:
   Debug:
     cppPreprocessAttrs:
-      name: default
       defineList:
         - USE_STDPERIPH_DRIVER
         - STM32F10X_MD
@@ -44,9 +44,12 @@ targets:
       - hal/STM32F10x_StdPeriph_Driver/src/stm32f10x_rtc.c
       - hal/STM32F10x_StdPeriph_Driver/src/stm32f10x_sdio.c
       - hal/STM32F10x_StdPeriph_Driver/src/stm32f10x_wwdg.c
+    settings:
+      debugger: cortex-debug
     toolchain: GCC
     toolchainConfigMap:
       GCC:
+        archExtensions: ""
         cpuType: Cortex-M3
         floatingPointHardware: default
         options:
@@ -102,4 +105,14 @@ targets:
         otherCmds: ""
         proType: 1
         speed: 8000
-    uploader: JLink
+      STLink:
+        address: "0x08000000"
+        bin: ""
+        elFile: None
+        optionBytes: .eide/debug.st.option.bytes.ini
+        otherCmds: ""
+        proType: SWD
+        resetMode: default
+        runAfterProgram: true
+        speed: 4000
+    uploader: STLink

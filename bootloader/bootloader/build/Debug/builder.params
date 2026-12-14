@@ -75,7 +75,7 @@
             "remove-unused-input-sections": true,
             "$toolName": "gcc",
             "link-scatter": [
-                "c:/Users/MYlin/Documents/EIDE/OTA/bootloader/bootloader/stm32f1x_64KB_flash.ld"
+                "c:/Users/MYlin/Documents/EIDE/OTA/bootloader/bootloader/Bootloader.ld"
             ]
         }
     },
