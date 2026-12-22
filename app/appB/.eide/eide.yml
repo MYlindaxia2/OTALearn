@@ -76,7 +76,7 @@ targets:
             LIB_FLAGS: -lm
             output-format: elf
             remove-unused-input-sections: true
-        scatterFilePath: .\stm32f1x_64KB_flash.ld
+        scatterFilePath: .\APPB.ld
         storageLayout:
           RAM:
             - id: 1
