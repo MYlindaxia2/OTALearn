@@ -13,7 +13,9 @@ typedef enum {
     OTA_STATE_A = 0,        /* 从 A 区启动 */
     OTA_STATE_B = 1,        /* 从 B 区启动（新固件已就绪） */
     OTA_STATE_NEW_B = 2,    /* 可选：B 区首次启动待确认（回滚用） */
-    OTA_STATE_NEW_A = 3
+    OTA_STATE_NEW_A = 3,
+    OTA_STATE_REQ_UPDATE = 4   /* App 请求进入 Bootloader 串口升级 */
+
 } ota_state_t;
 
 typedef struct {
